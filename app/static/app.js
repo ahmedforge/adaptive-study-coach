@@ -197,8 +197,12 @@ function renderSession(data, reviewAnswer = true) {
     submit.addEventListener('click', submitPracticeAnswer);
     practiceBox.append(submit);
 }
+const graphModule = new URLSearchParams(window.location.search).get('module') === 'graph_theory';
+const moduleQuery = graphModule ? '?module=graph_theory' : '';
+if (graphModule) document.getElementById('diagnostic-heading').textContent = 'Graph theory diagnostic';
+
 async function loadDiagnostic() {
-    const data = await request('/diagnostic/questions');
+    const data = await request('/diagnostic/questions' + moduleQuery);
     diagnosticQuestions = data.questions;
     questionsBox.replaceChildren();
     diagnosticQuestions.forEach((question, index) => {
@@ -220,7 +224,7 @@ form.addEventListener('submit', async event => {
     busy(true); statusBox.textContent = 'Saving diagnostic and preparing practice...';
     try {
         const answers = diagnosticQuestions.map(q => ({ question_id: q.id, selected_answer: fields.get(q.id) }));
-        const data = await request('/sessions', {
+        const data = await request('/sessions' + moduleQuery, {
             method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Study-Coach': '1' }, body: JSON.stringify({ answers }),
         });
         sessionToken = data.session_token;

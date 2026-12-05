@@ -11,7 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.diagnostic import DiagnosticResult
-from app.repositories.question_repository import load_questions
+from app.repositories.question_repository import StudyModule, load_questions
 from app.routers.sessions import bearer, build_session, get_store, public_session
 from app.services.diagnostic_service import summarize_diagnostic
 
@@ -24,6 +24,7 @@ def utc_now():
 
 class ExamSettings(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
+    module: StudyModule = "math"
     question_count: Literal[12, 24] = 12
     duration_minutes: int = Field(default=30, ge=5, le=120)
 
@@ -35,11 +36,15 @@ class DraftAnswer(BaseModel):
     version: int = Field(ge=0)
 
 
-def select_questions(count):
+def select_questions(count, module="math"):
     """Round-robin shuffled topic pools give equal coverage without duplicates."""
+    if module == 'graph_theory' and count != 12:
+        raise HTTPException(422, 'Choose 12 questions for a graph theory exam.')
     rng = random.SystemRandom()
     pools = {}
     for question in load_questions():
+        if (question.topic == "graph_theory") != (module == "graph_theory"):
+            continue
         pools.setdefault(question.topic, []).append(question)
     for pool in pools.values():
         rng.shuffle(pool)
@@ -128,7 +133,7 @@ def create_exam(settings: ExamSettings, store=Depends(get_store)):
     started = utc_now()
     data = {'kind': 'exam', 'status': 'active', 'started_at': started.isoformat(),
         'expires_at': (started + timedelta(minutes=settings.duration_minutes)).isoformat(),
-        'duration_minutes': settings.duration_minutes, 'questions': select_questions(settings.question_count),
+        'duration_minutes': settings.duration_minutes, 'questions': select_questions(settings.question_count, settings.module),
         'answers': {}}
     try:
         token = store.create(data)

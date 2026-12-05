@@ -13,7 +13,7 @@ from app.models.diagnostic import DiagnosticSubmission
 from app.repositories.progress_repository import ProgressStore
 from app.repositories.account_repository import AccountRepository
 from app.services.account_service import COOKIE, check_mutation
-from app.repositories.question_repository import load_questions
+from app.repositories.question_repository import StudyModule, diagnostic_questions
 from app.services.agent_service import get_practice_question, identify_weak_topics, update_after_practice
 from app.services.retrieval_service import RetrievalUnavailable
 from app.services.diagnostic_service import evaluate_diagnostic, summarize_diagnostic
@@ -94,8 +94,8 @@ def build_session(results, assessment_source='diagnostic'):
 
 
 @router.post('', status_code=201)
-def create_session(submission: DiagnosticSubmission, store=Depends(get_store)):
-    questions = load_questions()[:12]
+def create_session(submission: DiagnosticSubmission, store=Depends(get_store), module: StudyModule = "math"):
+    questions = diagnostic_questions(module)
     expected = {q.id: q for q in questions}
     ids = [answer.question_id for answer in submission.answers]
     if len(ids) != len(expected) or set(ids) != set(expected):

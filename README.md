@@ -1,6 +1,8 @@
 # Adaptive AI Study Coach
 
-A FAST-NUCES math exam practice app by Ahmed, built as an AI Bootcamp capstone. Start with a 12-question diagnostic, practice the topics you missed, or take a timed mock exam. The bundled bank has 98 questions across 12 topics. The default app runs locally after installation, including grading, explanations, exam revision, accounts, and saved progress.
+A FAST-NUCES math exam practice app by Ahmed, built as an AI Bootcamp capstone. Start with a 12-question diagnostic, practice the topics you missed, or take a timed mock exam. The bundled bank has 118 questions across 13 topics. The default app runs locally after installation, including grading, explanations, exam revision, accounts, and saved progress.
+
+Select **Graph theory practice** on the home page for a five-question diagnostic and targeted revision. On the exam page, select **12 · graph theory** for a timed paper drawn from 20 original questions covering Lectures 19 and 20.
 
 ## Run on Windows
 
@@ -117,7 +119,7 @@ updates, invalid diagnostics, and failed saves. No live Gemini calls were used.
 Both practice modes select seeds from the learner's exact current topic. Semantic mode ranks candidates by embedding similarity. Diagnostic question IDs and saved practice seed IDs are treated as
 seen: unseen seeds come first. After all seeds in that topic have been seen, the
 least recently used one is selected, rather than repeating the top search result
-forever. The current bank has 98 questions across 12 topics: nine each in limits and quadratic equations, and eight in each other topic.
+forever. The current bank has 118 questions across 13 topics: 20 in graph theory, nine each in limits and quadratic equations, and eight in each remaining topic.
 
 Each generated or fallback practice question records its `seed_question_id` on
 the server. Saved attempts retain that provenance, so selection continues to
@@ -176,7 +178,7 @@ Open `/exam` (linked from the study screen) to take a bank-based mock exam:
 - Choose 12 or 24 questions and a 15, 30, 45, or 60 minute limit in the UI.
   The API accepts integer durations from 5 to 120 minutes.
 - Topic pools are shuffled and sampled in rounds, giving one or two questions
-  from each of the current 12 topics, without duplicate question IDs.
+  from each of the 12 FAST-NUCES math topics, without duplicate question IDs.
 - Select an option to save it immediately. Navigate by question number or with
   Previous/Next, change answers, or clear them. Green navigation buttons indicate
   saved answers. A failed save shows an error; resume to confirm uncertain saves.
@@ -248,11 +250,10 @@ sessions without source metadata retain their diagnostic label.
 
 ## Expanding the question bank
 
-The source bank is `app/data/questions.json`. It currently contains 98 questions
-across 12 topics. The existing labels are 12 easy, 86 medium, and zero hard; these
+The source bank is `app/data/questions.json`. It contains 118 questions across 13 topics. Difficulty levels are assigned during authoring; these
 are author-provided labels, not calibrated difficulty estimates. Start by filling
 skill gaps and adding reviewed questions at varied difficulty within the existing
-12 topics. Grow in batches of 5–10 so every answer and explanation can be checked.
+13 topics. Grow in batches of 5–10 so every answer and explanation can be checked.
 
 ### Prepare a reviewed JSON batch
 

@@ -209,7 +209,7 @@ $('exam-setup').addEventListener('submit', async event => {
     event.preventDefault(); if (working) return;
     busy(true); status('Preparing and saving your exam…');
     try {
-        const data = await request('/exams', 'POST', {question_count: Number($('exam-size').value), duration_minutes: Number($('exam-duration').value)});
+        const data = await request('/exams', 'POST', {module: $('exam-size').value === 'graph_theory' ? 'graph_theory' : 'math', question_count: $('exam-size').value === '24' ? 24 : 12, duration_minutes: Number($('exam-duration').value)});
         token = data.exam_token;
         if (window.location.hash) window.history.replaceState(null, '', '/exam?resume=1');
         try { localStorage.setItem(TOKEN_KEY, token); } catch { storageWorks = false; }

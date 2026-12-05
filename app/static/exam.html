@@ -10,13 +10,13 @@
 <body>
 <p><a href="/account">Sign in or manage your account</a></p>
 <header><a href="/">← Study coach</a><a href="/dashboard">Your progress</a><h1>Timed mock exam</h1>
-<p>Test yourself across 12 math topics. Review your score and solutions when you finish.</p></header>
+<p>Practice FAST-NUCES math or graph theory. Review your score and solutions when you finish.</p></header>
 <p id="exam-status" role="status" aria-live="polite">Loading…</p>
 <div class="toolbar"><button id="resume-exam" type="button" hidden>Resume saved exam</button><button id="new-exam" type="button" hidden>Set up another exam</button></div>
 <form id="exam-setup" class="card">
 <h2>Set up your exam</h2>
 <p>Questions are sampled from the bank with equal topic coverage. Each correct answer earns one mark; wrong or unanswered questions earn zero. No negative marking.</p>
-<label>Questions <select id="exam-size"><option value="12">12 · one per topic</option><option value="24">24 · two per topic</option></select></label>
+<label>Questions <select id="exam-size"><option value="12">12 · one per topic</option><option value="24">24 · two per topic</option><option value="graph_theory">12 · graph theory</option></select></label>
 <label>Time limit <select id="exam-duration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
 <p>The timer starts immediately. Answers save when selected. You can change or clear them before submitting. A new exam replaces this browser’s exam resume link.</p>
 <button type="submit">Start timed exam</button>

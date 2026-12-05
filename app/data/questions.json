@@ -1134,5 +1134,325 @@
     "subtopic": "factorization",
     "difficulty": "medium",
     "source": "original example"
+  },
+  {
+    "id": "graph_001",
+    "topic": "graph_theory",
+    "subtopic": "terminology",
+    "difficulty": "easy",
+    "question": "The edge set is {AB, BC, CD}. Which pair of vertices is adjacent?",
+    "options": [
+      "A and C",
+      "B and C",
+      "B and D",
+      "A and D"
+    ],
+    "correct_answer": "B and C",
+    "explanation": "Adjacent vertices share an edge. BC appears in the set.",
+    "source": "original"
+  },
+  {
+    "id": "graph_002",
+    "topic": "graph_theory",
+    "subtopic": "graph_types",
+    "difficulty": "easy",
+    "question": "Two distinct edges both join P to Q. Which rule of a simple graph fails?",
+    "options": [
+      "No parallel edges",
+      "No isolated vertices",
+      "All degrees even",
+      "All edges directed"
+    ],
+    "correct_answer": "No parallel edges",
+    "explanation": "Both edges have the same endpoints. A simple graph allows at most one edge between a pair.",
+    "source": "original"
+  },
+  {
+    "id": "graph_003",
+    "topic": "graph_theory",
+    "subtopic": "degree",
+    "difficulty": "easy",
+    "question": "Vertex R has one loop and three edges to other vertices in an undirected graph. What is its degree?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct_answer": "5",
+    "explanation": "The loop contributes two ends at R. Add the three other ends to get five.",
+    "source": "original"
+  },
+  {
+    "id": "graph_004",
+    "topic": "graph_theory",
+    "subtopic": "handshaking",
+    "difficulty": "medium",
+    "question": "An undirected graph has 11 edges. Five vertices have degrees 4, 4, 3, 3 and 2. What is the degree of the only remaining vertex?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct_answer": "6",
+    "explanation": "The degree sum is twice 11, or 22. The listed degrees sum to 16, leaving 6.",
+    "source": "original"
+  },
+  {
+    "id": "graph_005",
+    "topic": "graph_theory",
+    "subtopic": "directed_degree",
+    "difficulty": "easy",
+    "question": "A directed graph has arcs A→B, C→B, B→D and D→B. What are the in-degree and out-degree of B, in that order?",
+    "options": [
+      "1 and 3",
+      "3 and 1",
+      "2 and 2",
+      "4 and 0"
+    ],
+    "correct_answer": "3 and 1",
+    "explanation": "Three arrows end at B. Only B→D leaves B.",
+    "source": "original"
+  },
+  {
+    "id": "graph_006",
+    "topic": "graph_theory",
+    "subtopic": "complete_graphs",
+    "difficulty": "medium",
+    "question": "A complete simple graph has 28 edges. How many vertices does it have?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "14"
+    ],
+    "correct_answer": "8",
+    "explanation": "Each pair gives one edge, so n(n−1)/2 = 28. The product 8 × 7 equals 56.",
+    "source": "original"
+  },
+  {
+    "id": "graph_007",
+    "topic": "graph_theory",
+    "subtopic": "cycles",
+    "difficulty": "easy",
+    "question": "One edge is removed from the cycle C7. How many connected components remain?",
+    "options": [
+      "1",
+      "2",
+      "6",
+      "7"
+    ],
+    "correct_answer": "1",
+    "explanation": "The remaining six edges form a path that still visits all seven vertices.",
+    "source": "original"
+  },
+  {
+    "id": "graph_008",
+    "topic": "graph_theory",
+    "subtopic": "wheels",
+    "difficulty": "medium",
+    "question": "Add a hub adjacent to every vertex of a six-vertex cycle. How many edges does the wheel have?",
+    "options": [
+      "6",
+      "7",
+      "11",
+      "12"
+    ],
+    "correct_answer": "12",
+    "explanation": "Keep the six rim edges and add six spokes, giving twelve edges.",
+    "source": "original"
+  },
+  {
+    "id": "graph_009",
+    "topic": "graph_theory",
+    "subtopic": "hypercubes",
+    "difficulty": "hard",
+    "question": "The vertices of Q5 are five-bit strings. Edges join strings differing in one bit. How many edges does Q5 have?",
+    "options": [
+      "32",
+      "80",
+      "160",
+      "64"
+    ],
+    "correct_answer": "80",
+    "explanation": "There are 32 strings and five possible bit flips per string. Divide 32 × 5 by two because each edge is counted at both endpoints.",
+    "source": "original"
+  },
+  {
+    "id": "graph_010",
+    "topic": "graph_theory",
+    "subtopic": "bipartite",
+    "difficulty": "easy",
+    "question": "Which graph cannot be split into two sets with every edge crossing between sets?",
+    "options": [
+      "A single edge",
+      "A four-cycle",
+      "A triangle",
+      "A path of length three"
+    ],
+    "correct_answer": "A triangle",
+    "explanation": "Around a triangle the first two edges force alternating sets. The closing edge then joins two vertices in the same set.",
+    "source": "original"
+  },
+  {
+    "id": "graph_011",
+    "topic": "graph_theory",
+    "subtopic": "complete_bipartite",
+    "difficulty": "medium",
+    "question": "In K(3,5), how many vertices have degree exactly three?",
+    "options": [
+      "5",
+      "3",
+      "8",
+      "15"
+    ],
+    "correct_answer": "5",
+    "explanation": "Each vertex on the five-vertex side joins all three opposite vertices. The other three vertices have degree five.",
+    "source": "original"
+  },
+  {
+    "id": "graph_012",
+    "topic": "graph_theory",
+    "subtopic": "subgraphs",
+    "difficulty": "medium",
+    "question": "A graph has edges AB, AC, BC and CD. Which edges belong to the subgraph induced by {A,C,D}?",
+    "options": [
+      "AB and CD",
+      "AC only",
+      "AC and BC",
+      "AC and CD"
+    ],
+    "correct_answer": "AC and CD",
+    "explanation": "Keep every edge with both endpoints selected. AC and CD qualify, while both edges touching B drop out.",
+    "source": "original"
+  },
+  {
+    "id": "graph_013",
+    "topic": "graph_theory",
+    "subtopic": "graph_union",
+    "difficulty": "medium",
+    "question": "Two undirected graphs have 7 and 6 edges and share exactly 3 edges. How many edges are in their union?",
+    "options": [
+      "13",
+      "10",
+      "16",
+      "3"
+    ],
+    "correct_answer": "10",
+    "explanation": "Adding gives 13 edge occurrences. Subtract the three duplicates once to obtain ten distinct edges.",
+    "source": "original"
+  },
+  {
+    "id": "graph_014",
+    "topic": "graph_theory",
+    "subtopic": "graph_intersection",
+    "difficulty": "easy",
+    "question": "Simple graphs on {A,B,C,D} have edge sets {AB,BC,CD} and {AC,BC,AD}. Which edge survives in their intersection?",
+    "options": [
+      "AB",
+      "AC",
+      "BC",
+      "CD"
+    ],
+    "correct_answer": "BC",
+    "explanation": "An intersection keeps edges present in both sets. Only BC occurs twice.",
+    "source": "original"
+  },
+  {
+    "id": "graph_015",
+    "topic": "graph_theory",
+    "subtopic": "adjacency_list",
+    "difficulty": "medium",
+    "question": "The adjacency lists of a simple undirected graph have lengths 3, 2, 2, 2 and 1. How many edges are there?",
+    "options": [
+      "5",
+      "10",
+      "4",
+      "6"
+    ],
+    "correct_answer": "5",
+    "explanation": "The lengths sum to ten. Each edge appears in two lists, so divide by two.",
+    "source": "original"
+  },
+  {
+    "id": "graph_016",
+    "topic": "graph_theory",
+    "subtopic": "adjacency_matrix",
+    "difficulty": "medium",
+    "question": "A simple undirected graph has eight ones above the main diagonal of its adjacency matrix. How many ones are in the whole matrix?",
+    "options": [
+      "8",
+      "12",
+      "64",
+      "16"
+    ],
+    "correct_answer": "16",
+    "explanation": "The matrix is symmetric, giving eight matching ones below the diagonal. A simple graph has zero diagonal entries.",
+    "source": "original"
+  },
+  {
+    "id": "graph_017",
+    "topic": "graph_theory",
+    "subtopic": "incidence_matrix",
+    "difficulty": "easy",
+    "question": "In a vertex-by-edge incidence matrix for a loop-free undirected graph with 7 vertices and 9 edges, what are the dimensions?",
+    "options": [
+      "9 × 7",
+      "7 × 9",
+      "7 × 7",
+      "9 × 9"
+    ],
+    "correct_answer": "7 × 9",
+    "explanation": "Give each vertex a row and each edge a column. This produces seven rows and nine columns.",
+    "source": "original"
+  },
+  {
+    "id": "graph_018",
+    "topic": "graph_theory",
+    "subtopic": "components",
+    "difficulty": "medium",
+    "question": "A graph on {A,B,C,D,E,F,G} has exactly the edges AB, BC, DE and EF. How many connected components does it have?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": "3",
+    "explanation": "A, B and C form one path. D, E and F form another. The isolated vertex G forms the third component.",
+    "source": "original"
+  },
+  {
+    "id": "graph_019",
+    "topic": "graph_theory",
+    "subtopic": "connectivity",
+    "difficulty": "hard",
+    "question": "A graph has four connected components. Exactly three new edges may be added. Which strategy guarantees a connected result?",
+    "options": [
+      "Each edge joins two currently different components",
+      "All three edges touch different vertices",
+      "Every edge is inside the largest component",
+      "All three edges join the same original pair of components"
+    ],
+    "correct_answer": "Each edge joins two currently different components",
+    "explanation": "Joining two currently different components reduces their number by one. Three such steps reduce four components to one.",
+    "source": "original"
+  },
+  {
+    "id": "graph_020",
+    "topic": "graph_theory",
+    "subtopic": "degree_parity",
+    "difficulty": "hard",
+    "question": "In a graph with 9 edges, four of its six vertices have degrees 4, 3, 3 and 2. Which pair is possible for the other degrees in a simple graph?",
+    "options": [
+      "1 and 4",
+      "2 and 5",
+      "0 and 6",
+      "3 and 3"
+    ],
+    "correct_answer": "3 and 3",
+    "explanation": "The total degree must be 18. The four listed degrees use 12. The pair must sum to six and neither degree can exceed five. A six-cycle with three extra chords from vertex 1 to 3, 1 to 4 and 2 to 5 realizes the required degrees.",
+    "source": "original"
   }
 ]
